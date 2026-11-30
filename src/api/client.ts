@@ -1,5 +1,4 @@
-export const USE_MOCKS =
-  import.meta.env['VITE_USE_MOCKS'] !== 'false';
+export const USE_MOCKS = false;
 
 export const API_URL =
   import.meta.env['VITE_API_URL'] || 'http://localhost:8000';
@@ -55,7 +54,8 @@ export async function http<T>(
   });
 
   if (!response.ok) {
-    let message = 'No pudimos completar la solicitud. Inténtalo nuevamente.';
+    let message =
+      'No pudimos completar la solicitud. Inténtalo nuevamente.';
 
     try {
       const errorBody = (await response.json()) as {
@@ -67,9 +67,11 @@ export async function http<T>(
       }
     } catch {
       if (response.status === 401) {
-        message = 'La sesión ha expirado. Vuelve a iniciar sesión.';
+        message =
+          'La sesión ha expirado. Vuelve a iniciar sesión.';
       } else if (response.status === 403) {
-        message = 'No tienes permiso para realizar esta acción.';
+        message =
+          'No tienes permiso para realizar esta acción.';
       }
     }
 
