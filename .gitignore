@@ -38,3 +38,12 @@ dist-ssr
 backend/.venv/
 backend/__pycache__/
 *.pyc
+# Cobertura y pruebas
+backend/.coverage
+backend/.pytest_cache/
+backend/htmlcov/
+
+# Cobertura general
+.coverage
+.pytest_cache/
+htmlcov/
